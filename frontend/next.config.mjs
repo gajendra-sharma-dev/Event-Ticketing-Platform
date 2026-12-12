@@ -5,6 +5,15 @@ const nextConfig = {
     agentFeedback: true,
   },
   reactCompiler: true,
+  async rewrites() {
+    return [
+      {
+        source: "/api/v2/:path*",
+        destination:
+          "https://event-ticketing-platform-q9d1.onrender.com/api/v2/:path*",
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {
