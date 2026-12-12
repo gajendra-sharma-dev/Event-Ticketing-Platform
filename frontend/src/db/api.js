@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const base = process.env.NEXT_PUBLIC_API_URL;
+const base = `${process.env.NEXT_PUBLIC_API_URL}/api/v2/users`;
 
 const make = (path) => {
   const instance = axios.create({
