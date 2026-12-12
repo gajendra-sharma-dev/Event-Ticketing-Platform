@@ -10,10 +10,11 @@ import { VerifyJWT } from "../middleware/Auth.middleware.js";
 import { upload } from "../middleware/upload.middleware.js";
 const router = Router();
 
-router.use(VerifyJWT);
-
 router.route("/getAllEvent").get(getAllEvent);
 router.route("/getEventById/:eventId").get(GetEventById);
+
+router.use(VerifyJWT);
+
 router
   .route("/updateEvent/:eventId")
   .patch(upload.single("image"), updateEvent);
