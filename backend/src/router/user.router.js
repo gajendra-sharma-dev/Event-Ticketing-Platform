@@ -13,7 +13,7 @@ import { VerifyJWT } from "../middleware/Auth.middleware.js";
 const router = Router();
 
 router.route("/register").post(registerUser);
-router.route("/getUser").get(getUser);
+router.route("/getUser").get(VerifyJWT, getUser);
 router.route("/login").post(loginUser);
 router.route("/logout").post(VerifyJWT, logout);
 router.route("/refreshToken").patch(refreshAccessToken);
